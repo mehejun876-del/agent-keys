@@ -1,0 +1,23 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>简笔画切换对照表</title>
+<!-- 对照表的行和帧数参考 a private companion keyboard app；切换现在是“旧图标收笔、新图标描线 + 半径弹簧形变” -->
+<body style="margin:0;background:#f0f0f0">
+<canvas id="c"></canvas>
+<script src="../js/sketch.js"></script>
+<script>
+const scale = 4, cell = { w: 34, h: 28 }, frames = 20;
+const rows = [['keyboard', 'gemini', false], ['gemini', 'keyboard', true], ['keyboard', 'grokBot', false], ['grokBot', 'keyboard', true],
+  ['keyboard', 'codex', false], ['codex', 'keyboard', true], ['gemini', 'codex', false], ['codex', 'grokBot', false]];
+const c = document.getElementById('c');
+c.width = cell.w * scale * frames; c.height = cell.h * scale * rows.length;
+const ctx = c.getContext('2d');
+rows.forEach(([a, b, done], r) => {
+  for (let f = 0; f < frames; f++) {
+    const layer = new OffscreenCanvas(cell.w * scale, cell.h * scale), lc = layer.getContext('2d');
+    lc.translate(cell.w * scale / 2, cell.h * scale / 2); lc.scale(scale, -scale);
+    Sketch.frame(lc, Sketch.pose(a), Sketch.pose(b), b, done, f / (frames - 1) * Sketch.TOTAL, { color: '#000' });
+    ctx.drawImage(layer, f * cell.w * scale, r * cell.h * scale);
+  }
+});
+</script>

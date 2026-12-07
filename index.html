@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Keys · 原型</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="window">
+  <header class="titlebar">
+    <span class="title">Agent Keys</span>
+    <span class="winctl" aria-hidden="true"><i>—</i><i>▢</i><i>✕</i></span>
+  </header>
+
+  <section class="stage">
+    <div class="device" id="device">
+      <canvas id="line"></canvas>
+      <!-- 透明的点击区域：line.js 每帧把它们对齐到画出来的按键上 -->
+      <div class="hits">
+        <button class="hit dial" id="dial" title="旋钮：点按切换推理强度，滚轮转动，长按打开设置（模拟）"></button>
+        <button class="hit key agent" data-key="1" id="key1" title="1 号键：当前正在工作的 agent"></button>
+        <button class="hit key agent" data-key="2" title="agent 键：跟随对话"></button>
+        <button class="hit stick" id="stick" title="摇杆：拖向上/右/下/左触发动作（模拟）"></button>
+        <button class="hit key agent" data-key="3" title="agent 键：跟随对话"></button>
+        <button class="hit key agent" data-key="4" title="agent 键：跟随对话"></button>
+        <button class="hit key agent" data-key="5" title="agent 键：跟随对话"></button>
+        <button class="hit key agent" data-key="6" title="agent 键：跟随对话"></button>
+        <button class="hit key cmd" data-cmd="fast" title="快速模式开/关"></button>
+        <button class="hit key cmd" data-cmd="approve" title="批准当前请求"></button>
+        <button class="hit key cmd" data-cmd="decline" title="拒绝当前请求"></button>
+        <button class="hit key cmd" data-cmd="continue" title="在新对话中继续"></button>
+        <button class="hit touch" id="touch" title="触摸键：切换连接 USB / 蓝牙 1～3（模拟）"></button>
+        <button class="hit key cmd" data-cmd="mic" title="按住说话；350 毫秒内按两次 = 免手持录音（模拟）"></button>
+        <button class="hit key cmd" data-cmd="send" title="Codex 键：发送输入框里的消息"></button>
+      </div>
+      <canvas id="sketch" width="256" height="256" hidden></canvas>
+    </div>
+
+    <p class="feedback" id="feedback"><span id="fbText">点任意按键试试。</span><b id="fbSim">模拟</b></p>
+  </section>
+
+  <footer class="sim" title="原型用：手动模拟 agent 状态，只调用 AgentKeys.setAgentState()">
+    <div class="row" id="simAgent"><span>agent</span>
+      <button data-agent="">空闲</button><button data-agent="codex">Codex</button><button data-agent="grokBot">Grok Bot</button><button data-agent="gemini">Gemini</button><button data-agent="other">其他</button>
+    </div>
+    <div class="row" id="simChats"><span>对话</span>
+      <button data-chats="none">无任务</button><button data-chats="example">示例对话</button>
+    </div>
+    <div class="row" id="simStatus"><span>状态</span>
+      <button data-status="working">工作中</button><button data-status="waiting">等待批准</button><button data-status="error">出错</button><button data-status="completed">完成</button><button data-status="reconnecting">重连中</button>
+    </div>
+  </footer>
+</main>
+<script src="js/sketch.js"></script>
+<script src="js/app.js"></script>
+<script src="js/line.js"></script>
+</body>
+</html>

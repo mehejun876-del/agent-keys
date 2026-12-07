@@ -1,0 +1,21 @@
+通过  默认态 1 号键没有 agent  
+通过  setAgentState codex → 1 号键显示  data-agent="codex"
+通过  setAgentState grokBot → 1 号键显示  data-agent="grokBot"
+通过  setAgentState gemini → 1 号键显示  data-agent="gemini"
+通过  setAgentState other → 1 号键显示  data-agent=""
+通过  回到默认态  
+通过  批准键：Grok Bot 等待 → 工作中  已批准 Grok Bot 的请求，继续工作
+通过  1 号键点击有反馈  切到 Grok Bot 窗口（工作中）
+通过  agent 键：选中对话  切到「重构支付模块」· 需要你确认
+通过  批准键：对话待确认 → 执行  已批准「重构支付模块」，继续执行
+通过  拒绝键：没有请求时提示  没有可以拒绝的请求
+通过  快速模式键  快速模式：开
+通过  新对话继续键  「重构支付模块」在 6 号键的新对话里继续
+通过  Codex 发送键  发送到「重构支付模块（续）」
+通过  旋钮点按  推理强度：高
+通过  触摸键  连接方式：蓝牙 1
+通过  摇杆向上  摇杆上：计划模式 开/关
+通过  麦克风按住：录音中  录音中，松开结束
+通过  麦克风松开：识别完成  识别好了，按 Codex 键发送
+通过  悬停命中批准键（键帽抬起）  
+通过  页面没有脚本错误  

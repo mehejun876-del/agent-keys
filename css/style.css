@@ -1,0 +1,43 @@
+/* Agent Keys 原型：窗口外壳与模拟面板。按键板本身由 js/line.js 画在 #line 画布上。 */
+:root { --ease: cubic-bezier(.4, 0, .2, 1); }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; display: grid; place-items: center;
+  background: radial-gradient(1200px 800px at 50% 25%, #f4f4f6, #d9dadf);
+  font: 13px/1.4 "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+  color: #2a2d33; -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+.window {
+  width: 660px; border-radius: 12px; overflow: hidden;
+  background: #f3f4f6;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.07), 0 30px 80px -20px rgba(20,24,40,.35), 0 8px 24px -10px rgba(20,24,40,.2);
+}
+.titlebar { height: 36px; display: flex; align-items: center; justify-content: space-between; padding: 0 0 0 16px; user-select: none; }
+.title { font-weight: 600; font-size: 12px; letter-spacing: .02em; color: #4a4e57; }
+.winctl { display: flex; height: 100%; }
+.winctl i { width: 44px; display: grid; place-items: center; font-style: normal; font-size: 11px; color: #8a8e97; }
+
+.stage { padding: 0 0 10px; display: grid; justify-items: center; gap: 6px; }
+.device { position: relative; width: 660px; height: 560px; }
+#line { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #f6f5f1; }
+
+/* 点击区域：透明，只负责接收鼠标；位置由 line.js 每帧写入 */
+.hit { position: absolute; left: 0; top: 0; width: 0; height: 0; border-radius: 10px; touch-action: none; }
+.hit:focus-visible { outline: 2px solid #5b8cff; outline-offset: 2px; }
+
+.feedback { margin: 0; height: 22px; display: flex; align-items: center; gap: 8px; color: #50545c; transition: opacity .25s var(--ease), transform .25s var(--ease); }
+.feedback.swap { opacity: 0; transform: translateY(4px); }
+.feedback b { font-size: 10px; font-weight: 600; color: #9298a2; border: 1px solid #d3d6db; border-radius: 4px; padding: 0 4px; }
+.feedback b[hidden] { display: none; }
+
+.sim { display: grid; gap: 4px; padding: 8px 16px 12px; opacity: .38; transition: opacity .3s var(--ease); }
+.sim:hover, .sim:focus-within { opacity: 1; }
+.sim .row { display: flex; align-items: center; gap: 2px; justify-content: center; }
+.sim span { font-size: 10px; color: #8a8e97; width: 34px; }
+.sim button { font-size: 11px; padding: 2px 8px; border-radius: 5px; color: #61656e; transition: background .2s, color .2s; }
+.sim button:hover { background: rgba(0,0,0,.05); }
+.sim button.on { background: #2a2d33; color: #fff; }
+.sim .row.disabled button { opacity: .4; pointer-events: none; }

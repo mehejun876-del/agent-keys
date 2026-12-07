@@ -1,0 +1,7 @@
+<!-- Grok Bot 头像（按用户给的头像重绘的极简版）：白色团子脸 + 两只略斜的黑色竖椭圆眼睛。
+     js/sketch.js 里 1 号键用的是同一套几何（脸的半径表 RADII.grokBot、眼睛 ellipse 1.12×2.05，倾斜约 9°）。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-11 -11 22 22" width="220" height="220">
+  <path fill="#fff" d="M8.16 0C8.16 3.6 5.2 7.25 0 7.6C-5.2 7.25 -8.16 3.6 -8.16 0C-8.16 -4.2 -4.9 -6.85 0 -6.95C4.9 -6.85 8.16 -4.2 8.16 0Z" transform="scale(1,-1)"/>
+  <ellipse cx="-2.35" cy="-0.85" rx="1.12" ry="2.05" fill="#1d1f24" transform="rotate(-9 -2.35 -0.85)"/>
+  <ellipse cx="2.35" cy="-0.85" rx="1.12" ry="2.05" fill="#1d1f24" transform="rotate(-9 2.35 -0.85)"/>
+</svg>
